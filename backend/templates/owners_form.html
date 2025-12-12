@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Property Owner - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>{{ action }} Property Owner</h2>
+    <a href="{{ url_for('branch.owners_list') }}" class="btn btn-secondary">← Back to List</a>
+</div>
+
+<form method="post" class="form-card">
+  <label>First Name *</label>
+  <input name="first_name" value="{{ owner.first_name if owner }}" placeholder="John" required>
+
+  <label>Middle Name</label>
+  <input name="middle_name" value="{{ owner.middle_name if owner }}" placeholder="Optional">
+
+  <label>Last Name *</label>
+  <input name="last_name" value="{{ owner.last_name if owner }}" placeholder="Doe" required>
+
+  <label>Contact Number *</label>
+  <input name="contact_number" type="tel" value="{{ owner.contact_number if owner }}" placeholder="+63 XXX XXX XXXX" required>
+
+  <label>Email Address *</label>
+  <input name="email_address" type="email" value="{{ owner.email_address if owner }}" placeholder="john.doe@example.com" required>
+
+  <label>Barangay</label>
+  <input name="barangay" value="{{ owner.barangay if owner }}" placeholder="Barangay name">
+
+  <div style="margin-top: 25px;">
+    <button type="submit" class="btn">{{ action }} Owner</button>
+    <a href="{{ url_for('branch.owners_list') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="login-page-wrapper">
+  <div class="login-grid">
+    <!-- Left Side: Title and Information -->
+    <div class="login-left">
+      <div class="login-card login-card-left">
+        <h1 class="login-title">DreamHomeCDO</h1>
+        <p class="login-subtitle">Management System</p>
+        <div class="login-info">
+          <p>Access your administrative dashboard and manage your real estate operations.</p>
+          <ul class="login-features">
+            <li>📊 Comprehensive dashboard analytics</li>
+            <li>🏢 Branch and property management</li>
+            <li>👥 User and employee administration</li>
+            <li>📈 Real-time reporting and insights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="login-right">
+      <div class="login-card login-card-right">
+        <h2>Admin & Staff Login</h2>
+        <p class="login-form-subtitle">Sign in to access the management system</p>
+        
+        <form method="post" class="login-form">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="admin@example.com" required autofocus>
+
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter your password" required>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <button type="submit" class="btn login-btn">🔐 Login</button>
+        </form>
+
+        <div class="login-links">
+          <p>
+            <a href="{{ url_for('user.login') }}" class="login-link">Are you a customer? Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

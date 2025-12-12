@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Appointments - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Appointments - {{ branch_key|title }}</h2>
+    <a class="btn" href="{{ url_for('branch.appointments_add') }}">➕ Add Appointment</a>
+</div>
+
+{% if appointments %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Property</th>
+      <th>Customer</th>
+      <th>Date & Time</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.appointment_id }}</td>
+      <td><strong>{{ a.property_title }}</strong></td>
+      <td>{{ a.customer_name }}</td>
+      <td>{{ a.appointment_datetime }}</td>
+      <td><span class="badge badge-{{ a.status|replace('_', '-') }}">{{ a.status|replace('_', ' ')|title }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <h3>No appointments found</h3>
+  <p>Schedule your first property viewing appointment.</p>
+  <a class="btn mt-20" href="{{ url_for('branch.appointments_add') }}">Add Appointment</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Appointments - Admin - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>All Appointments</h2>
+    <p style="color: #666; margin-top: 5px;">View all appointments across all branches</p>
+</div>
+
+<div class="admin-list-card">
+    {% if appointments %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Property</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Branch</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apt in appointments %}
+            <tr>
+                <td>{{ apt.appointment_id }}</td>
+                <td>
+                    <strong>{{ apt.property_title or ('Property #' ~ apt.property_id|string) }}</strong>
+                    {% if apt.property_barangay %}
+                    <br><small style="color: #666;">{{ apt.property_barangay }}</small>
+                    {% endif %}
+                </td>
+                <td>{{ apt.customer_name or ('Customer #' ~ apt.customer_id|string) }}</td>
+                <td>{{ apt.customer_contact or 'N/A' }}</td>
+                <td>
+                    {% if apt.appointment_datetime %}
+                        {{ apt.appointment_datetime.strftime('%b %d, %Y') if apt.appointment_datetime else 'N/A' }}
+                        <br><small style="color: #666;">{{ apt.appointment_datetime.strftime('%I:%M %p') if apt.appointment_datetime else '' }}</small>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td><span class="badge badge-{{ apt.status|replace('_', '-') }}">{{ apt.status|replace('_', ' ')|title }}</span></td>
+                <td><strong>{{ apt.branch_key|upper }}</strong></td>
+                <td>
+                    {% if apt.notes %}
+                        <span title="{{ apt.notes }}" style="cursor: help;">{{ apt.notes[:50] }}{% if apt.notes|length > 50 %}...{% endif %}</span>
+                    {% else %}
+                        <span style="color: #999;">-</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state" style="padding: 60px 20px; text-align: center;">
+        <p style="color: #999; font-size: 1.1em;">No appointments found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

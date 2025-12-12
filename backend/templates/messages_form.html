@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Send Message - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Send Message</h2>
+    <a href="{{ url_for('branch.messages_list') }}" class="btn btn-secondary">← Back to Messages</a>
+</div>
+
+<form method="post" class="form-card">
+  <label>Customer *</label>
+  <select name="customer_id" required>
+    <option value="">Select a customer...</option>
+    {% for c in customers %}
+      <option value="{{ c.customer_id }}">{{ c.first_name }} {{ c.last_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Property Owner *</label>
+  <select name="owner_id" required>
+    <option value="">Select an owner...</option>
+    {% for o in owners %}
+      <option value="{{ o.owner_id }}">{{ o.first_name }} {{ o.last_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Message Content *</label>
+  <textarea name="message_content" placeholder="Type your message here..." required rows="6"></textarea>
+
+  <label>Sender Type *</label>
+  <select name="sender_type" required>
+    <option value="">Select sender...</option>
+    <option value="customer">Customer</option>
+    <option value="owner">Owner</option>
+    <option value="employee">Staff/Employee</option>
+  </select>
+
+  <div style="margin-top: 25px;">
+    <button type="submit" class="btn">💬 Send Message</button>
+    <a href="{{ url_for('branch.messages_list') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

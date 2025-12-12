@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Manage Branches - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Branches</h2>
+</div>
+
+<div class="admin-content-grid">
+    <!-- Add Branch Form -->
+    <div class="admin-form-card">
+        <h3>➕ Add New Branch</h3>
+        <form method="post" class="admin-form">
+            <div class="form-field">
+                <label>Branch Key *</label>
+                <input type="text" name="branch_key" list="branch-key-options" placeholder="Type or select branch key..." required>
+                <datalist id="branch-key-options">
+                    <option value="main">main</option>
+                    <option value="pueblo">pueblo</option>
+                    <option value="lapasan">lapasan</option>
+                    <option value="carmen">carmen</option>
+                    <option value="kauswagan">kauswagan</option>
+                    <option value="limketkai">limketkai</option>
+                    <option value="uptown">uptown</option>
+                    <option value="downtown">downtown</option>
+                </datalist>
+            </div>
+
+            <div class="form-field">
+                <label>Branch Name *</label>
+                <input name="branch_name" placeholder="Branch full name" required>
+            </div>
+
+            <div class="form-field">
+                <label>Street</label>
+                <input name="street" placeholder="Street address">
+            </div>
+
+            <div class="form-field">
+                <label>Barangay</label>
+                <input name="barangay" placeholder="Barangay name">
+            </div>
+
+            <div class="form-field">
+                <label>Contact Number</label>
+                <input name="contact_number" type="tel" placeholder="Phone number">
+            </div>
+
+            <button type="submit" class="btn">➕ Add Branch</button>
+        </form>
+    </div>
+
+    <!-- Branches List -->
+    <div class="admin-list-card">
+        {% if branches %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Key</th>
+                        <th>Name</th>
+                        <th>Street</th>
+                        <th>Barangay</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in branches %}
+                    <tr>
+                        <td>{{ b.branch_id }}</td>
+                        <td><strong>{{ b.branch_key }}</strong></td>
+                        <td>{{ b.branch_name }}</td>
+                        <td>{{ b.street or '-' }}</td>
+                        <td>{{ b.barangay or '-' }}</td>
+                        <td>{{ b.contact_number or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No branches found</h3>
+            <p>Add your first branch to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

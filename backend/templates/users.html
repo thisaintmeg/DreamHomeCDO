@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Users</h2>
+</div>
+
+<div class="admin-content-grid">
+    <!-- Create User Form -->
+    <div class="admin-form-card">
+        <h3>➕ Create New User</h3>
+        <form method="post" class="admin-form">
+            <div class="form-field">
+                <label>First Name *</label>
+                <input name="first_name" placeholder="John" required>
+            </div>
+
+            <div class="form-field">
+                <label>Last Name *</label>
+                <input name="last_name" placeholder="Doe" required>
+            </div>
+
+            <div class="form-field">
+                <label>Email Address *</label>
+                <input name="email_address" type="email" placeholder="john.doe@example.com" required>
+            </div>
+
+            <div class="form-field">
+                <label>Password *</label>
+                <input name="password" type="password" placeholder="Secure password" required>
+            </div>
+
+            <div class="form-field">
+                <label>Role *</label>
+                <select name="role" required>
+                    <option value="">Select role...</option>
+                    <option value="admin">Admin</option>
+                    <option value="manager">Manager</option>
+                    <option value="staff">Staff</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Branch (optional)</label>
+                <select name="branch_key">
+                    <option value="">-- None (Admin) --</option>
+                    <option value="pueblo">Pueblo</option>
+                    <option value="lapasan">Lapasan</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">➕ Create User</button>
+        </form>
+    </div>
+
+    <!-- Users List -->
+    <div class="admin-list-card">
+        {% if users %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Branch</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.admin_id }}</td>
+                        <td><strong>{{ u.first_name }} {{ u.last_name }}</strong></td>
+                        <td>{{ u.email_address }}</td>
+                        <td><span class="badge badge-{{ u.role }}">{{ u.role|title }}</span></td>
+                        <td>{{ u.branch_key if u.branch_key else 'Main Office' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No users found</h3>
+            <p>Create your first user account.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

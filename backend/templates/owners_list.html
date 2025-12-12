@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Property Owners - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Property Owners - {{ branch_key|title }}</h2>
+    <a class="btn" href="{{ url_for('branch.owners_add') }}">➕ Add Owner</a>
+</div>
+
+{% if owners %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>Barangay</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for owner in owners %}
+    <tr>
+      <td>{{ owner.owner_id }}</td>
+      <td><strong>{{ owner.first_name }} {{ owner.middle_name or '' }} {{ owner.last_name }}</strong></td>
+      <td>{{ owner.contact_number or '-' }}</td>
+      <td>{{ owner.email_address or '-' }}</td>
+      <td>{{ owner.barangay or '-' }}</td>
+      <td>
+        <a href="{{ url_for('branch.owners_edit', owner_id=owner.owner_id) }}" class="btn btn-sm">Edit</a>
+        {% if is_manager %}
+        <form method="post" action="{{ url_for('branch.owners_delete', owner_id=owner.owner_id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this owner?')">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <h3>No owners found</h3>
+  <p>Start by adding your first property owner.</p>
+  <a class="btn mt-20" href="{{ url_for('branch.owners_add') }}">Add Owner</a>
+</div>
+{% endif %}
+{% endblock %}

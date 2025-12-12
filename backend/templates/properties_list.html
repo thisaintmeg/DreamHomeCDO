@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Properties - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Properties - {{ branch_key|title }}</h2>
+    <a class="btn" href="{{ url_for('branch.properties_add') }}">➕ Add Property</a>
+</div>
+
+{% if properties %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Price</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in properties %}
+    <tr>
+      <td>{{ p.property_id }}</td>
+      <td><strong>{{ p.title }}</strong></td>
+      <td>₱{{ "{:,.2f}".format(p.price|float) }}</td>
+      <td><span class="badge badge-{{ p.listing_type }}">{{ p.listing_type|title }}</span></td>
+      <td><span class="badge badge-{{ p.status }}">{{ p.status|title }}</span></td>
+      <td>
+        <a href="{{ url_for('branch.properties_edit', property_id=p.property_id) }}" class="btn btn-sm">Edit</a>
+        {% if is_manager %}
+        <form method="post" action="{{ url_for('branch.properties_delete', property_id=p.property_id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this property?')">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <h3>No properties found</h3>
+  <p>Get started by adding your first property.</p>
+  <a class="btn mt-20" href="{{ url_for('branch.properties_add') }}">Add Property</a>
+</div>
+{% endif %}
+{% endblock %}

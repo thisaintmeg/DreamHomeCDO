@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DreamHomeCDO{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-left">
+        <a href="/" class="logo">🏠 DreamHomeCDO</a>
+        {% if session.role == "admin" %}
+            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin.branches') }}">Branches</a>
+            <a href="{{ url_for('admin.users') }}">Users</a>
+            <a href="{{ url_for('admin.appointments') }}">Appointments</a>
+        {% elif session.role in ["manager", "staff"] %}
+            <a href="{{ url_for('branch.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('branch.properties_list') }}">Properties</a>
+            <a href="{{ url_for('branch.appointments_list') }}">Appointments</a>
+        {% elif session.user_id %}
+            <a href="{{ url_for('user.home') }}">Home</a>
+        {% endif %}
+    </div>
+    <div class="nav-right">
+        {% if session.user_id %}
+            <span>Welcome, {{ session.user_name or 'User' }}!</span>
+            <a href="{{ url_for('user.logout') }}" title="Logout" class="logout-btn">
+                <img src="/static/logout_icon.png" alt="Logout" class="logout-icon">
+            </a>
+        {% elif session.role %}
+            <span>Welcome, {{ session.user_name or session.role|title }}!</span>
+            {% if session.branch_key %}
+                <span>({{ session.branch_key }})</span>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}" title="Logout" class="logout-btn">
+                <img src="/static/logout_icon.png" alt="Logout" class="logout-icon">
+            </a>
+        {% else %}
+            <a href="{{ url_for('user.register') }}">Register</a>
+            <a href="{{ url_for('user.login') }}">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    {# Flash Messages #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

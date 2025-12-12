@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Admin Dashboard</h2>
+    <p style="color: #666; margin-top: 5px;">Welcome back, {{ session.user_name or 'Admin' }}! Here's an overview of your system.</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="dashboard-stats">
+    <div class="stat-card stat-card-primary">
+        <div class="stat-icon">🏢</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ branches_count }}</div>
+            <div class="stat-label">Branches</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-success">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ employees_count }}</div>
+            <div class="stat-label">Employees</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-info">
+        <div class="stat-icon">👤</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ public_users_count }}</div>
+            <div class="stat-label">Public Users</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-info">
+        <div class="stat-icon">📅</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ appointments_count }}</div>
+            <div class="stat-label">Appointments</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Grid -->
+<div class="dashboard-grid">
+    <!-- Quick Actions -->
+    <div class="dashboard-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <a href="{{ url_for('admin.branches') }}" class="action-btn">
+                <span class="action-icon">🏢</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Branches</div>
+                    <div class="action-desc">Add, edit, or view branches</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="action-btn">
+                <span class="action-icon">👥</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Users</div>
+                    <div class="action-desc">Create and manage employee accounts</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('admin.appointments') }}" class="action-btn">
+                <span class="action-icon">📅</span>
+                <div class="action-content">
+                    <div class="action-title">View Appointments</div>
+                    <div class="action-desc">View all appointments across branches</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Branches -->
+    <div class="dashboard-card">
+        <h3>Branches</h3>
+        {% if recent_branches %}
+        <div class="recent-list">
+            {% for branch in recent_branches %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ branch.branch_name }}</strong>
+                    <span class="recent-meta">{{ branch.branch_key }}</span>
+                </div>
+                <span class="recent-date">{{ branch.date_created.strftime('%b %d, %Y') if branch.date_created else 'N/A' }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('admin.branches') }}" class="btn btn-sm">View All Branches →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No branches yet. Create your first branch to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Employees -->
+    <div class="dashboard-card">
+        <h3>Employees</h3>
+        {% if recent_employees %}
+        <div class="recent-list">
+            {% for emp in recent_employees %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ emp.first_name }} {{ emp.last_name }}</strong>
+                    <span class="recent-meta">
+                        <span class="badge badge-{{ emp.role }}">{{ emp.role|title }}</span>
+                        {% if emp.branch_key %}{{ emp.branch_key }}{% else %}Main Office{% endif %}
+                    </span>
+                </div>
+                <span class="recent-date">{{ emp.account_created.strftime('%b %d, %Y') if emp.account_created else 'N/A' }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('admin.users') }}" class="btn btn-sm">View All Users →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No employees yet. Create your first user account.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="dashboard-card">
+        <h3>Recent Appointments</h3>
+        {% if recent_appointments %}
+        <div class="recent-list">
+            {% for apt in recent_appointments %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ apt.property_title or 'Property #' + apt.property_id|string }}</strong>
+                    <span class="recent-meta">
+                        {{ apt.customer_name or 'Customer #' + apt.customer_id|string }}
+                        <span class="badge badge-{{ apt.status|replace('_', '-') }}">{{ apt.status|replace('_', ' ')|title }}</span>
+                        {% if apt.branch_key %}({{ apt.branch_key }}){% endif %}
+                    </span>
+                </div>
+                <span class="recent-date">
+                    {% if apt.appointment_datetime %}
+                        {{ apt.appointment_datetime.strftime('%b %d, %Y %I:%M %p') if apt.appointment_datetime else 'N/A' }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('admin.appointments') }}" class="btn btn-sm">View All Appointments →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No appointments yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

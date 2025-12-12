@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Customers - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Customers - {{ branch_key|title }}</h2>
+    <a class="btn" href="{{ url_for('branch.customers_add') }}">➕ Add Customer</a>
+</div>
+
+{% if customers %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>Barangay</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in customers %}
+    <tr>
+      <td>{{ c.customer_id }}</td>
+      <td><strong>{{ c.first_name }} {{ c.middle_name or '' }} {{ c.last_name }}</strong></td>
+      <td>{{ c.contact_number or '-' }}</td>
+      <td>{{ c.email_address or '-' }}</td>
+      <td>{{ c.barangay or '-' }}</td>
+      <td>
+        <a href="{{ url_for('branch.customers_edit', customer_id=c.customer_id) }}" class="btn btn-sm">Edit</a>
+        {% if is_manager %}
+        <form method="post" action="{{ url_for('branch.customers_delete', customer_id=c.customer_id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this customer?')">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <h3>No customers found</h3>
+  <p>Start by adding your first customer.</p>
+  <a class="btn mt-20" href="{{ url_for('branch.customers_add') }}">Add Customer</a>
+</div>
+{% endif %}
+{% endblock %}

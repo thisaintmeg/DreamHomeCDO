@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Property - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>{{ action }} Property</h2>
+    <a href="{{ url_for('branch.properties_list') }}" class="btn btn-secondary">← Back to List</a>
+</div>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <div class="form-field">
+      <label>Property Title *</label>
+      <input name="title" value="{{ prop.title if prop else '' }}" placeholder="e.g., Modern 3BR House" required>
+    </div>
+    <div class="form-field">
+      <label>Property Type</label>
+      <select name="property_type">
+        <option value="">Select type...</option>
+        <option value="house" {% if prop and prop.property_type == 'house' %}selected{% endif %}>House</option>
+        <option value="condo" {% if prop and prop.property_type == 'condo' %}selected{% endif %}>Condo</option>
+        <option value="apartment" {% if prop and prop.property_type == 'apartment' %}selected{% endif %}>Apartment</option>
+        <option value="lot" {% if prop and prop.property_type == 'lot' %}selected{% endif %}>Lot</option>
+        <option value="commercial" {% if prop and prop.property_type == 'commercial' %}selected{% endif %}>Commercial</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Listing Type *</label>
+      <select name="listing_type" required>
+        <option value="">Select type...</option>
+        <option value="sale" {% if prop and prop.listing_type == 'sale' %}selected{% endif %}>For Sale</option>
+        <option value="rent" {% if prop and prop.listing_type == 'rent' %}selected{% endif %}>For Rent</option>
+        <option value="lease" {% if prop and prop.listing_type == 'lease' %}selected{% endif %}>For Lease</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field" style="grid-column: span 3;">
+      <label>Description</label>
+      <textarea name="description" placeholder="Detailed description of the property..." rows="4">{{ prop.description if prop else '' }}</textarea>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label>Price (₱) *</label>
+      <input type="number" step="0.01" name="price" value="{{ prop.price if prop else '' }}" placeholder="0.00" required>
+    </div>
+    <div class="form-field">
+      <label>Bedrooms</label>
+      <input type="number" name="bedrooms" value="{{ prop.bedrooms if prop else '' }}" placeholder="0" min="0">
+    </div>
+    <div class="form-field">
+      <label>Bathrooms</label>
+      <input type="number" name="bathrooms" value="{{ prop.bathrooms if prop else '' }}" placeholder="0" min="0" step="0.5">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label>Floor Area (sqm)</label>
+      <input type="number" step="0.01" name="floor_area" value="{{ prop.floor_area if prop else '' }}" placeholder="0.00" min="0">
+    </div>
+    <div class="form-field">
+      <label>Lot Area (sqm)</label>
+      <input type="number" step="0.01" name="lot_area" value="{{ prop.lot_area if prop else '' }}" placeholder="0.00" min="0">
+    </div>
+    <div class="form-field">
+      <label>Status *</label>
+      <select name="status" required>
+        <option value="available" {% if prop and prop.status == 'available' %}selected{% endif %}>Available</option>
+        <option value="pending" {% if prop and prop.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="sold" {% if prop and prop.status == 'sold' %}selected{% endif %}>Sold</option>
+        <option value="rented" {% if prop and prop.status == 'rented' %}selected{% endif %}>Rented</option>
+        <option value="inactive" {% if prop and prop.status == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label>Barangay</label>
+      <input name="barangay" value="{{ prop.barangay if prop else '' }}" placeholder="Barangay name">
+    </div>
+    <div class="form-field">
+      <label>City</label>
+      <input name="city" value="{{ prop.city if prop else 'Cagayan de Oro' }}" placeholder="City">
+    </div>
+    <div class="form-field">
+      <label>Featured</label>
+      <select name="featured">
+        <option value="0" {% if not prop or not prop.featured %}selected{% endif %}>No</option>
+        <option value="1" {% if prop and prop.featured %}selected{% endif %}>Yes</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field" style="grid-column: span 3;">
+      <label>Full Address</label>
+      <input name="full_address" value="{{ prop.full_address if prop else '' }}" placeholder="Complete address">
+    </div>
+  </div>
+
+  <div style="margin-top: 25px; display: flex; gap: 10px;">
+    <button type="submit" class="btn">{{ action }} Property</button>
+    <a href="{{ url_for('branch.properties_list') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

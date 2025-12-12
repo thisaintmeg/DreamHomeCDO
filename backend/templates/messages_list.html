@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Messages - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Messages - {{ branch_key|title }}</h2>
+    <a class="btn" href="{{ url_for('branch.messages_add') }}">💬 Send Message</a>
+</div>
+
+{% if messages %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Owner</th>
+      <th>Message</th>
+      <th>Sender</th>
+      <th>Receiver</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in messages %}
+    <tr>
+      <td>{{ m.message_id }}</td>
+      <td>{{ m.customer_name or '-' }}</td>
+      <td>{{ m.owner_name or '-' }}</td>
+      <td style="max-width: 300px; word-wrap: break-word;">{{ m.message_content }}</td>
+      <td><span class="badge badge-{{ m.sender_type }}">{{ m.sender_type|title }}</span></td>
+      <td><span class="badge badge-{{ m.receiver_type }}">{{ m.receiver_type|title }}</span></td>
+      <td>{{ m.timestamp }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <h3>No messages found</h3>
+  <p>Start a conversation by sending a message.</p>
+  <a class="btn mt-20" href="{{ url_for('branch.messages_add') }}">Send Message</a>
+</div>
+{% endif %}
+{% endblock %}

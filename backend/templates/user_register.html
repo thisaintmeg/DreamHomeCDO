@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Create Account - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="login-page-wrapper">
+  <div class="login-grid">
+    <!-- Left Side: Title and Information -->
+    <div class="login-left">
+      <div class="login-card login-card-left">
+        <h1 class="login-title">DreamHomeCDO</h1>
+        <p class="login-subtitle">Your Trusted Real Estate Partner</p>
+        <div class="login-info">
+          <p>Join thousands of satisfied customers and find your perfect home today.</p>
+          <ul class="login-features">
+            <li>🏠 Access exclusive property listings</li>
+            <li>🔍 Save your favorite properties</li>
+            <li>📱 Get instant notifications</li>
+            <li>💼 Connect with professional agents</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Registration Form -->
+    <div class="login-right">
+      <div class="login-card login-card-right">
+        <h2>Create Account</h2>
+        <p class="login-form-subtitle">Register to browse and view properties</p>
+        
+        <form method="POST" class="login-form">
+          <label>Full Name *</label>
+          <input type="text" name="fullname" placeholder="John Doe" required autofocus>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-field">
+              <label>Password *</label>
+              <input type="password" name="password" placeholder="Create a secure password" required>
+            </div>
+          </div>
+
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" placeholder="+63 XXX XXX XXXX" required>
+
+          {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+          {% endif %}
+
+          <button type="submit" class="btn login-btn">✨ Create Account</button>
+        </form>
+
+        <div class="login-links">
+          <p>
+            Already registered? <a href="{{ url_for('user.login') }}" class="login-link">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Branch Dashboard - {{ branch_key|title }} - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Branch Dashboard - {{ branch_key|title }}</h2>
+    <p style="color: #666; margin-top: 5px;">
+        Welcome back, {{ session.user_name or 'User' }}! 
+        {% if is_manager %}
+        <span style="color: #5A8AB8; font-weight: 600;">(Manager)</span>
+        {% else %}
+        <span style="color: #6c757d; font-weight: 600;">(Staff)</span>
+        {% endif %}
+        Here's an overview of your branch.
+    </p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="dashboard-stats">
+    <div class="stat-card stat-card-primary">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ properties_count }}</div>
+            <div class="stat-label">Properties</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-success">
+        <div class="stat-icon">👤</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ owners_count }}</div>
+            <div class="stat-label">Owners</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-info">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ customers_count }}</div>
+            <div class="stat-label">Customers</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-info">
+        <div class="stat-icon">📅</div>
+        <div class="stat-content">
+            <div class="stat-value">{{ appointments_count }}</div>
+            <div class="stat-label">Appointments</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Grid -->
+<div class="dashboard-grid">
+    <!-- Quick Actions -->
+    <div class="dashboard-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <a href="{{ url_for('branch.properties_list') }}" class="action-btn">
+                <span class="action-icon">🏠</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Properties</div>
+                    <div class="action-desc">Add, edit, or view properties</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('branch.owners_list') }}" class="action-btn">
+                <span class="action-icon">👤</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Owners</div>
+                    <div class="action-desc">View and manage property owners</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('branch.customers_list') }}" class="action-btn">
+                <span class="action-icon">👥</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Customers</div>
+                    <div class="action-desc">View and manage customers</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('branch.appointments_list') }}" class="action-btn">
+                <span class="action-icon">📅</span>
+                <div class="action-content">
+                    <div class="action-title">Manage Appointments</div>
+                    <div class="action-desc">View and schedule appointments</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Properties -->
+    <div class="dashboard-card">
+        <h3>Properties</h3>
+        {% if recent_properties %}
+        <div class="recent-list">
+            {% for prop in recent_properties %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ prop.title }}</strong>
+                    <span class="recent-meta">
+                        <span class="badge badge-{{ prop.listing_type }}">{{ prop.listing_type|title }}</span>
+                        ₱{{ "{:,.0f}".format(prop.price|float) }}
+                    </span>
+                </div>
+                <span class="recent-date">
+                    <span class="badge badge-{{ prop.status }}">{{ prop.status|title }}</span>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('branch.properties_list') }}" class="btn btn-sm">View All Properties →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No properties yet. Add your first property to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Owners -->
+    <div class="dashboard-card">
+        <h3>Owners</h3>
+        {% if recent_owners %}
+        <div class="recent-list">
+            {% for owner in recent_owners %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ owner.first_name }} {{ owner.last_name }}</strong>
+                    <span class="recent-meta">{{ owner.contact_number or 'No contact' }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('branch.owners_list') }}" class="btn btn-sm">View All Owners →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No owners yet. Add your first owner to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Customers -->
+    <div class="dashboard-card">
+        <h3>Customers</h3>
+        {% if recent_customers %}
+        <div class="recent-list">
+            {% for customer in recent_customers %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{{ customer.first_name }} {{ customer.last_name }}</strong>
+                    <span class="recent-meta">{{ customer.contact_number or 'No contact' }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('branch.customers_list') }}" class="btn btn-sm">View All Customers →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No customers yet. Add your first customer to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="dashboard-card">
+        <h3>Appointments</h3>
+        {% if recent_appointments %}
+        <div class="recent-list">
+            {% for apt in recent_appointments %}
+            <div class="recent-item">
+                <div class="recent-info">
+                    <strong>{% if apt.property_title %}{{ apt.property_title }}{% else %}Property #{{ apt.property_id }}{% endif %}</strong>
+                    <span class="recent-meta">
+                        {% if apt.customer_name and apt.customer_name.strip() %}{{ apt.customer_name }}{% else %}Customer #{{ apt.customer_id }}{% endif %}
+                        {% if apt.status %}| <span class="badge badge-{{ apt.status|replace('_', '-') }}">{{ apt.status|replace('_', ' ')|title }}</span>{% endif %}
+                    </span>
+                </div>
+                <span class="recent-date">
+                    {% if apt.appointment_datetime %}
+                        {{ apt.appointment_datetime.strftime('%b %d, %Y %I:%M %p') if apt.appointment_datetime else 'N/A' }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('branch.appointments_list') }}" class="btn btn-sm">View All Appointments →</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No appointments yet. Schedule your first appointment.</p>
+            <a href="{{ url_for('branch.appointments_add') }}" class="btn btn-sm" style="margin-top: 10px;">Schedule Appointment</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

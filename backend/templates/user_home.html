@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Browse Properties - DreamHomeCDO{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Welcome, {{ username }}!</h2>
+</div>
+
+<h3>Available Properties</h3>
+
+{% if properties %}
+<div class="property-grid">
+    {% for p in properties %}
+    <div class="property-card">
+        <h3>{{ p.title }}</h3>
+        <p><strong>📍 Barangay:</strong> {{ p.barangay or 'Not specified' }}</p>
+        <p><strong>💰 Price:</strong> ₱{{ "{:,.2f}".format(p.price|float) }}</p>
+        <div style="margin-top: 15px;">
+            <a class="btn" href="{{ url_for('user.property', property_id=p.property_id) }}">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>No properties available</h3>
+    <p>Check back later for new property listings.</p>
+</div>
+{% endif %}
+
+{% endblock %}
